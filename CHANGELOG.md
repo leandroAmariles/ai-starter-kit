@@ -15,6 +15,22 @@ per-file hash baseline in `.ai/.ai-manifest.json` (not meant to be edited by han
 See the "Versioning & updates" section in `README.md` for how to cut a new version and how
 installed repos pick it up.
 
+## [1.17.0] - 2026-11-19
+
+Feat: learning agent, five new callable skills. `learn-project` is the entry point: the user
+names the source repo(s) (any mix of technologies), the destination (an HTML site, a Markdown
+docs folder, or an existing document/`*-learn` repo) and the depth, and the agent drives
+`learn-analyze` (read-only, evidence-backed knowledge map: technologies and versions,
+architecture, patterns, flows, decisions, glossary, open questions), `learn-research` (official
+documentation pinned to the version in use, cited, compared with the repo's actual usage) and
+`learn-publish` (writes or updates the destination following its own conventions, keeps
+human-written content, verifies links/syntax/excerpts/secrets). Every topic must answer what it
+is, why it is done that way, how it works and what it is for, and every statement is labelled
+*Hecho*, *Fuente externa* or *Inferencia*. `learn-sync` keeps the documentation fed as the
+project grows: it compares each repo with the last synchronized commit recorded in
+`learn.manifest.json` and returns only the topics to refresh, add or mark obsolete. No installer
+change: skills under `.ai/skills/` are distributed to every agent automatically.
+
 ## [1.16.0] - 2026-11-10
 
 Feat: the Claude workflow now picks the model by task. When generating `.claude/`,

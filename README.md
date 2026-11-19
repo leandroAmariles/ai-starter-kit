@@ -54,6 +54,7 @@ ai-starter-kit/
     │   ├── new-properties/              ← config properties added by an implementation, as YAML (nothing if none)
     │   ├── insomnia-api-test/           ← log in (Ping) with the Insomnia export and test an endpoint in DEV/QA
     │   ├── loop-spec/                   ← scoped spec-kit spec/plan/tasks updates after implementation
+    │   ├── learn-{project,analyze,research,publish,sync}/  ← learning agent: repos → onboarding docs (what/why/how/what for), kept in sync
     │   ├── code-context-builder/        ← OPTIONAL Step 3: XML context for a Java repo (needs --migration)
     │   └── spring-boot-4-migration/     ← OPTIONAL Step 3: Boot 4 / Spring 7 / Jackson 3 migration (needs --migration)
     ├── templates/

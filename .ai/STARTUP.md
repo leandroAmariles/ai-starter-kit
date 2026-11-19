@@ -49,6 +49,11 @@ This repository contains a canonical, portable startup package for AI coding age
 | commit-and-push | User wants to commit, push, or open a pull request | `/commit-and-push` |
 | new-properties | User wants the new config properties (with values) an implementation added, to paste into the config yml | (natural language) |
 | insomnia-api-test | User wants to test/probe an endpoint "in Insomnia" or see what a service/client answers in DEV/QA (environment + service/path + parameters) | (natural language; needs Node 18+ and an Insomnia export) |
+| learn-project | User wants a project (one or several repos/technologies) explained as onboarding/learning documentation, or an existing manual/site fed with what the project has now ("documenta esto para un dev nuevo", "alimenta el manual", "actualiza la guía") — orchestrates the four skills below | (natural language) |
+| learn-analyze | User wants the patterns, technologies, flows and decisions of a repo explained (what / why / how / what for) with code evidence | (natural language) |
+| learn-research | User wants how a technology or pattern works per its official docs, version-pinned to the repo and compared with how the repo uses it | (natural language) |
+| learn-publish | User wants knowledge written into a doc, HTML site or `*-learn` repo in a given format, following its conventions | (natural language) |
+| learn-sync | User wants to know what changed since the last documentation sync and refresh only that | (natural language) |
 | migracion | User simply wants to migrate a service to Spring Boot 4 / Spring 7 / Jackson 3 ("migra este repo") — orchestrates the two skills below, asks for what is missing | `/migracion` (or natural language) |
 | code-context-builder | User wants a static inventory/context of a Java repo, or context before migrating | (natural language; needs `--migration`) |
 | spring-boot-4-migration | User wants to migrate to Spring Boot 4 / Spring 7 / Jackson 3 or the BAC parent | (natural language; needs `--migration` and the parent POM) |
