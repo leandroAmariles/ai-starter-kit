@@ -15,6 +15,16 @@ per-file hash baseline in `.ai/.ai-manifest.json` (not meant to be edited by han
 See the "Versioning & updates" section in `README.md` for how to cut a new version and how
 installed repos pick it up.
 
+## [1.18.0] - 2026-11-26
+
+Feat: new callable skill `code-review` and rule `code-review.md`. When comments (such as
+`// REVIEW:`, `// TODO:`, `// FIXME:` or inline reviewer feedback) are placed in code implemented
+for a specification (OpenSpec or spec-kit), the agent extracts each comment along with the
+relevant code block before ("Antes") and after ("Después") into a structured `code-review.md`
+file located directly in the active specification directory (`openspec/changes/<change-name>/code-review.md`
+or `specs/<slug>/code-review.md`). Works consistently across all supported agents (GitHub Copilot,
+Claude, Cursor, Windsurf, JetBrains AI, and Google Antigravity).
+
 ## [1.17.0] - 2026-11-19
 
 Feat: learning agent, five new callable skills. `learn-project` is the entry point: the user

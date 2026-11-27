@@ -29,6 +29,7 @@ This repository contains a canonical, portable startup package for AI coding age
 | `<AI_ROOT>/rules/session-identity-canary.md` | Context-integrity self-check (print a fixed rules-loaded line at session start) |
 | `<AI_ROOT>/rules/skill-transparency.md` | Disclose, every turn, which callable/context skill(s) the response draws on |
 | `<AI_ROOT>/rules/http-test-requests.md` | After implementing a spec, generate `requests.http` with the test cases in the spec folder |
+| `<AI_ROOT>/rules/code-review.md` | When comments are placed in spec code, create `code-review.md` with comment and before/after code |
 | `graph-rag/README.md` | OPTIONAL Step 2 — local Neo4j architecture graph: setup, multi-project config, cross-service edges |
 
 ## 4. Callable skills & Autonomous Invocation
@@ -48,6 +49,7 @@ This repository contains a canonical, portable startup package for AI coding age
 | neo4j-architecture-graph | User wants to discover classes, implementations, dependencies, or cross-service impact | (automatic — query the local Neo4j graph, only if Step 2 / `--graph` was installed) |
 | commit-and-push | User wants to commit, push, or open a pull request | `/commit-and-push` |
 | new-properties | User wants the new config properties (with values) an implementation added, to paste into the config yml | (natural language) |
+| code-review | Comments placed in implemented spec code, or user requests code review | (natural language or `/code-review`) |
 | insomnia-api-test | User wants to test/probe an endpoint "in Insomnia" or see what a service/client answers in DEV/QA (environment + service/path + parameters) | (natural language; needs Node 18+ and an Insomnia export) |
 | learn-project | User wants a project (one or several repos/technologies) explained as onboarding/learning documentation, or an existing manual/site fed with what the project has now ("documenta esto para un dev nuevo", "alimenta el manual", "actualiza la guía") — orchestrates the four skills below | (natural language) |
 | learn-analyze | User wants the patterns, technologies, flows and decisions of a repo explained (what / why / how / what for) with code evidence | (natural language) |

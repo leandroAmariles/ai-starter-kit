@@ -17,6 +17,7 @@ regardless of the specific context of the service.
 | `skill-transparency.md` | At every turn, state which callable skill and/or context-skill(s) the response draws on (or that none apply). Delete this file to disable it. |
 | `spec-branch-naming.md` | spec-kit only: `/speckit-specify` must create the branch as `<type>/<US>-<slug>` (feature, fix, ...) and point `.specify/feature.json` at the matching `specs/<US>-<slug>` directory, instead of spec-kit's default `NNN-slug`. |
 | `http-test-requests.md` | After `/speckit-implement` or `/opsx-apply`, if endpoints were added/changed, generate `requests.http` with test cases that validate the spec's business logic (requirements, scenarios, rule boundaries, edge cases) inside the spec folder being worked on. |
+| `code-review.md` | When comments are placed in code implemented for a specification, generate `code-review.md` in the spec folder with the comment and before/after code blocks. |
 
 ## Scope
 

@@ -52,6 +52,7 @@ ai-starter-kit/
     │   ├── commit-and-push/             ← stage, commit, push, and open a PR from the template below
     │   ├── us-context-builder/          ← Azure DevOps work item URL → Markdown context (text + images)
     │   ├── new-properties/              ← config properties added by an implementation, as YAML (nothing if none)
+    │   ├── code-review/                 ← review comments in spec code → code-review.md with before/after blocks
     │   ├── insomnia-api-test/           ← log in (Ping) with the Insomnia export and test an endpoint in DEV/QA
     │   ├── loop-spec/                   ← scoped spec-kit spec/plan/tasks updates after implementation
     │   ├── learn-{project,analyze,research,publish,sync}/  ← learning agent: repos → onboarding docs (what/why/how/what for), kept in sync
