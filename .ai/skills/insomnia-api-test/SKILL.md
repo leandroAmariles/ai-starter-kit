@@ -99,7 +99,8 @@ The script automates the Insomnia folder "Login 2.7.x - Flujo user/pass" (the hi
    confirm with `ChoiceCallback=True` (only with `--take-over`).
 4. The response carries `metadata.sessionKey` (RSA-encrypted). It is decrypted with
    `private_key_plain` (PKCS#8, RSAES-PKCS1-v1_5) and sent to `{login_helper_base_path}/helper`
-   (headers `header-value`, `x-api-key: login_Api_key`) -> value used as `x-custom-session-key`.
+   (headers `header-value`, `x-api-key: login_Api_key`) -> value used as `x-custom-session-key`. If the
+   helper fails or returns no value and the decrypted value is a UUID, that value is used as the key.
 5. The callbacks received are posted back -> `tokenId` (cookie `ping_cookie_id`).
 6. `GET .../oauth2/.../authorize` (PKCE S256, `prompt=none`) -> `code`; `POST .../access_token` -> `access_token`.
 
@@ -121,6 +122,8 @@ again - and do not close the user's session again. Use `--fresh` to force a new 
 | `404 SDV_RE_00001 Device not found for user` (security-devices) | `x-device-id` must be the device bound at login. Do not override it with a made-up value. |
 | `401` / `403` from the gateway | The script discards the cached session automatically. Re-run to log in again (exit 3 means the user has another active session: ask before `--take-over`). If it still fails after a fresh login, the user lacks permission: report it. |
 | `502/503/504` | The script retries a GET once. If it persists, report it as environment instability; do not loop. |
+| Log "helper ...; using the decrypted value" | The login helper is down. The run goes on; mention it in the report. |
+| 404 on a path such as `/C:/Program%20Files/Git/...` (Git Bash) | Git Bash rewrote `--path`. The script restores it; if it still asks, prefix the command with `MSYS_NO_PATHCONV=1`. |
 | Exit 5, "Environment ... not found / lacks login variables" | The export does not include that environment; ask the user to re-export from Insomnia. |
 
 ## Output

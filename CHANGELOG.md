@@ -15,6 +15,13 @@ per-file hash baseline in `.ai/.ai-manifest.json` (not meant to be edited by han
 See the "Versioning & updates" section in `README.md` for how to cut a new version and how
 installed repos pick it up.
 
+## [1.18.1] - 2026-12-14
+
+Fix: two failures in `insomnia-api-test`. When the login helper answered 504 the script went on
+without `x-custom-session-key` and every call returned 403 "Invalid Session"; it now uses the
+decrypted value (a UUID) as the key. In Git Bash, `--path /svc/...` was rewritten into a Windows
+path and returned a false 404; the script now restores it.
+
 ## [1.18.0] - 2026-11-26
 
 Feat: new callable skill `code-review` and rule `code-review.md`. When comments (such as

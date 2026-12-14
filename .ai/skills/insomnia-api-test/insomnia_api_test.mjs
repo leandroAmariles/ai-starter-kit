@@ -66,6 +66,15 @@ const HELP = `Usage: node insomnia_api_test.mjs --export <dir|file> --env <NAME>
   --allow-protected-env Required for PRE/PROD-like environments
   --list-envs          List environments found in the export and exit`;
 
+/** Git Bash rewrites "/svc/x" into "C:/Program Files/Git/svc/x" before node sees it: undo that. */
+function restorePath(p) {
+  if (!/^[A-Za-z]:[\\/]/.test(p)) return p;
+  const root = (process.env.EXEPATH || '').replace(/\\/g, '/').replace(/(\/usr)?(\/bin)?\/?$/i, '');
+  const norm = p.replace(/\\/g, '/');
+  if (root && norm.toLowerCase().startsWith(`${root.toLowerCase()}/`)) return norm.slice(root.length);
+  return fail(2, `--path was turned into a Windows path (${p}). Re-run with MSYS_NO_PATHCONV=1.`);
+}
+
 // ---------------------------------------------------------------- insomnia export parsing
 function discoverExport(explicit) {
   const cands = [explicit, process.env.INSOMNIA_EXPORT].filter(Boolean);
@@ -273,9 +282,7 @@ async function login({ env, user, password, journey, deviceB64, takeOver }) {
   if (encKey) {
     const priv = crypto.createPrivateKey({ key: Buffer.from(d.private_key_plain, 'base64'), format: 'der', type: 'pkcs8' });
     const dec = crypto.privateDecrypt({ key: priv, padding: crypto.constants.RSA_PKCS1_PADDING }, Buffer.from(encKey, 'base64')).toString('utf8');
-    const h = await http(`${d.login_helper_base_path}/helper`, { headers: { 'Content-Type': 'application/json', 'header-value': dec, 'x-api-key': d.login_Api_key } });
-    if (h.status === 200) sessionKey = (await h.json()).value ?? '';
-    else log(`helper returned HTTP ${h.status}; continuing without x-custom-session-key`);
+    sessionKey = await resolveSessionKey(d, dec);
   }
 
   // 4. session token (post back the callbacks received)
@@ -308,6 +315,27 @@ async function login({ env, user, password, journey, deviceB64, takeOver }) {
   if (!tj.access_token) throw new LoginError(4, `Token endpoint failed (HTTP ${t.status}).`);
   log('6/6 access token obtained');
   return { accessToken: tj.access_token, tokenId, sessionKey, pingCookie: d.ping_cookie_id };
+}
+
+/** Asks the helper for the session key; if it is unavailable, the decrypted value itself works as the key. */
+async function resolveSessionKey(d, dec) {
+  let problem;
+  try {
+    const h = await http(`${d.login_helper_base_path}/helper`, { headers: { 'Content-Type': 'application/json', 'header-value': dec, 'x-api-key': d.login_Api_key } });
+    if (h.status === 200) {
+      const { value } = await h.json();
+      if (value) return value;
+      problem = 'returned no value';
+    } else problem = `returned HTTP ${h.status}`;
+  } catch (e) {
+    problem = `failed (${e.name})`;
+  }
+  if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(dec)) {
+    log(`helper ${problem}; using the decrypted value as x-custom-session-key`);
+    return dec;
+  }
+  log(`helper ${problem}; continuing without x-custom-session-key`);
+  return '';
 }
 
 function jwtExp(token) {
@@ -385,7 +413,8 @@ if (session) {
 }
 
 // request
-const url = new URL(baseUrl + (args.path.startsWith('/') ? args.path : '/' + args.path));
+const gatewayPath = restorePath(args.path);
+const url = new URL(baseUrl + (gatewayPath.startsWith('/') ? gatewayPath : '/' + gatewayPath));
 for (const kv of args.query) {
   const i = kv.indexOf('=');
   url.searchParams.append(kv.slice(0, i), kv.slice(i + 1));
