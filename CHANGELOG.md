@@ -15,6 +15,13 @@ per-file hash baseline in `.ai/.ai-manifest.json` (not meant to be edited by han
 See the "Versioning & updates" section in `README.md` for how to cut a new version and how
 installed repos pick it up.
 
+## [1.20.0] - 2026-12-17
+
+Feat: new callable skill `bac-pull-request`. Opens a pull request in a BAC repository with the
+team's Spanish template, taken from the repo's merged PRs: task link, checklist ticked only for what
+was verified, compatibility and the `rollback:start`/`rollback:end` block. Reuses commits already
+pushed and existing PRs. Replaces step 7 of `commit-and-push` there. No installer change.
+
 ## [1.19.0] - 2026-12-17
 
 Feat: new callable skill `cherry-pick-release`. Takes a commit (including merge commits) to one or
