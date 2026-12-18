@@ -50,6 +50,7 @@ ai-starter-kit/
     │   │   ← one of two alternative spec-driven workflows, see "Choosing a spec-driven workflow" below
     │   ├── neo4j-architecture-graph/    ← only useful once Step 2 (below) is installed
     │   ├── commit-and-push/             ← stage, commit, push, and open a PR from the template below
+    │   ├── cherry-pick-release/         ← backport a commit to release branches, one tested PR each
     │   ├── us-context-builder/          ← Azure DevOps work item URL → Markdown context (text + images)
     │   ├── new-properties/              ← config properties added by an implementation, as YAML (nothing if none)
     │   ├── code-review/                 ← review comments in spec code → code-review.md with before/after blocks

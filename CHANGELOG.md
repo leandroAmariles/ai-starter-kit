@@ -15,6 +15,12 @@ per-file hash baseline in `.ai/.ai-manifest.json` (not meant to be edited by han
 See the "Versioning & updates" section in `README.md` for how to cut a new version and how
 installed repos pick it up.
 
+## [1.19.0] - 2026-12-17
+
+Feat: new callable skill `cherry-pick-release`. Takes a commit (including merge commits) to one or
+more release branches: a new branch per release in its own worktree, `git cherry-pick -x`, tests and
+linters per branch, and one pull request toward each release. Never merges. No installer change.
+
 ## [1.18.1] - 2026-12-14
 
 Fix: two failures in `insomnia-api-test`. When the login helper answered 504 the script went on

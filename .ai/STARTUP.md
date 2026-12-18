@@ -48,6 +48,7 @@ This repository contains a canonical, portable startup package for AI coding age
 | openspec-archive-change | User wants to finalize and archive a completed change | `/opsx-archive` |
 | neo4j-architecture-graph | User wants to discover classes, implementations, dependencies, or cross-service impact | (automatic — query the local Neo4j graph, only if Step 2 / `--graph` was installed) |
 | commit-and-push | User wants to commit, push, or open a pull request | `/commit-and-push` |
+| cherry-pick-release | User wants to cherry-pick, backport or port a commit to release branches with a PR for each | (natural language) |
 | new-properties | User wants the new config properties (with values) an implementation added, to paste into the config yml | (natural language) |
 | code-review | Comments placed in implemented spec code, or user requests code review | (natural language or `/code-review`) |
 | insomnia-api-test | User wants to test/probe an endpoint "in Insomnia" or see what a service/client answers in DEV/QA (environment + service/path + parameters) | (natural language; needs Node 18+ and an Insomnia export) |
